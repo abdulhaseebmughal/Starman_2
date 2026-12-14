@@ -13,6 +13,16 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
   return (
     <main id="main-content">
       <section className="home-hero">
+        <div className="home-hero__portrait">
+          <Image
+            src="/images/hero-kristin-cutout.png"
+            alt={locale === "sv" ? "Kristin Starman porträtt" : "Kristin Starman portrait"}
+            width={592}
+            height={1047}
+            priority
+            sizes="(max-width: 820px) 82vw, 44vw"
+          />
+        </div>
         <div className="home-hero__copy hero-enter">
           <h1>{home.title} <em>{home.emphasis}</em></h1>
           <p className="home-hero__intro">{home.intro}</p>
@@ -20,13 +30,6 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
           <div className="button-row">
             <a className="button button--dark" href="#offers">{copy.buttons.explore}<ArrowIcon /></a>
             <Link className="text-link" href={routeHref(locale, "about")}>{copy.buttons.learn}<ArrowIcon /></Link>
-          </div>
-        </div>
-        <div className="home-hero__image">
-          <Image src="/images/hero-kristin.webp" alt={home.heroAlt} fill priority sizes="(max-width: 760px) 100vw, 50vw" />
-          <div className="home-hero__caption">
-            <strong>Kristin Starman</strong>
-            <span>{copy.tagline}</span>
           </div>
         </div>
       </section>
@@ -78,15 +81,36 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
         </div>
       </section>
 
-      <section className="about-feature page-width section-space">
-        <Reveal className="about-feature__image">
-          <Image src="/images/kristin-portrait.webp" alt={locale === "sv" ? "Kristin Starman sitter i ett ljust rum" : "Kristin Starman seated in a light room"} fill sizes="(max-width: 760px) 100vw, 48vw" />
-        </Reveal>
-        <Reveal className="about-feature__copy" delay={120}>
-          <h2>{home.aboutTitle}</h2>
-          {home.aboutBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <Link className="text-link" href={routeHref(locale, "about")}>{home.aboutAction}<ArrowIcon /></Link>
-        </Reveal>
+      <section className="about-feature">
+        <div className="about-feature__inner page-width">
+          <div className="about-feature__copy">
+            <span className="about-feature__signature">Kristin Starman</span>
+            <h2>
+              {(() => {
+                const pivot = locale === "sv" ? " än av " : " than in "
+                const splitIndex = home.aboutTitle.indexOf(pivot)
+                if (splitIndex === -1) return home.aboutTitle
+                return (
+                  <>
+                    {home.aboutTitle.slice(0, splitIndex)}{" "}
+                    <strong>{home.aboutTitle.slice(splitIndex + 1)}</strong>
+                  </>
+                )
+              })()}
+            </h2>
+            {home.aboutBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <Link className="about-feature__cta" href={routeHref(locale, "about")}>{home.aboutAction}</Link>
+          </div>
+          <div className="about-feature__portrait">
+            <Image
+              src="/images/kristin-about-cutout.png"
+              alt={locale === "sv" ? "Kristin Starman porträtt" : "Kristin Starman portrait"}
+              width={529}
+              height={918}
+              sizes="(max-width: 960px) 78vw, 42vw"
+            />
+          </div>
+        </div>
       </section>
 
       <section className="retreat-feature">

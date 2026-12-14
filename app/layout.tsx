@@ -1,14 +1,20 @@
 import { Analytics } from "@vercel/analytics/next"
-import { Cormorant_Garamond, DM_Sans } from "next/font/google"
+import { Cormorant_Garamond, DM_Sans, Pinyon_Script } from "next/font/google"
 import type { Metadata, Viewport } from "next"
-import { SmoothScroll } from "@/components/site/smooth-scroll"
 import "./globals.css"
 
 const editorial = Cormorant_Garamond({
   variable: "--font-editorial",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
+  display: "swap",
+})
+
+const signatureFont = Pinyon_Script({
+  variable: "--font-signature",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
   display: "swap",
 })
 
@@ -46,14 +52,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "light",
-  themeColor: "#f4f1ea",
+  themeColor: "#123436",
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="sv" translate="no" data-scroll-behavior="smooth">
-      <body className={`${editorial.variable} ${bodyFont.variable}`}>
-        <SmoothScroll />
+    <html lang="sv" translate="no">
+      <body className={`${editorial.variable} ${bodyFont.variable} ${signatureFont.variable}`}>
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
